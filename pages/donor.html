@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Donor Portal — BloodLink</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/portal.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="../index.html" style="display:flex;align-items:center;gap:8px;">
+        <span class="brand-dot"></span>
+        <span class="brand-name">BloodLink</span>
+      </a>
+    </div>
+    <div class="nav-links">
+      <a href="hospital.html" class="nav-link">Hospital Portal</a>
+      <a href="donor.html" class="nav-link active">Donor Portal</a>
+      <a href="admin.html" class="nav-link">Admin</a>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Donor Portal</h1>
+        <p class="page-sub">Welcome back, <strong>Ankit Sharma</strong> &nbsp;·&nbsp; Blood type: <span class="badge badge-red">O+</span></p>
+      </div>
+      <button class="btn-primary" onclick="toggleAvailability()">Set availability</button>
+    </div>
+
+    <!-- Metrics -->
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-label">Total donations</div>
+        <div class="metric-value">4 <span class="unit">times</span></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Lives estimated helped</div>
+        <div class="metric-value">12</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Next eligible date</div>
+        <div class="metric-value" style="font-size:18px;">Jun 2026</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Current status</div>
+        <div class="metric-value" style="font-size:16px;" id="avail-display">
+          <span class="status-dot dot-green"></span>Available
+        </div>
+      </div>
+    </div>
+
+    <!-- Nearby urgent request alert -->
+    <div class="alert-banner">
+      <span class="alert-icon">🏥</span>
+      <span class="alert-text">AIIMS Raipur needs O− urgently for surgery today at 3:00 PM — 2.1 km from you</span>
+      <button class="btn-danger" onclick="respondToRequest()">Respond</button>
+    </div>
+
+    <div class="two-col">
+
+      <div class="left-col">
+
+        <!-- Blood type selector -->
+        <div class="card" style="margin-bottom:18px;">
+          <div class="section-label">Your blood type & compatibility</div>
+          <div class="blood-type-grid" id="blood-type-grid"></div>
+          <div class="compat-info" id="compat-info"></div>
+        </div>
+
+        <!-- Registration / Profile form -->
+        <div class="card">
+          <div class="section-label">Your profile</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full name</label>
+              <input type="text" id="d-name" value="Ankit Sharma" />
+            </div>
+            <div class="form-group">
+              <label>Phone number</label>
+              <input type="tel" id="d-phone" value="+91 98001 11234" />
+            </div>
+            <div class="form-group">
+              <label>Email address</label>
+              <input type="email" id="d-email" value="ankit.sharma@email.com" />
+            </div>
+            <div class="form-group">
+              <label>Age</label>
+              <input type="number" id="d-age" value="28" min="18" max="65" />
+            </div>
+            <div class="form-group">
+              <label>City / Area</label>
+              <input type="text" id="d-city" value="Raipur, Chhattisgarh" />
+            </div>
+            <div class="form-group">
+              <label>Availability</label>
+              <select id="d-avail">
+                <option selected>Available now</option>
+                <option>On weekends</option>
+                <option>On request only</option>
+                <option>Not available</option>
+              </select>
+            </div>
+            <div class="form-group full-span">
+              <label>GPS location (auto-detected)</label>
+              <input type="text" value="Lat: 21.2514, Lng: 81.6296 — Raipur, CG" readonly style="background:var(--gray-50);color:var(--gray-600);" />
+            </div>
+            <div class="form-group full-span">
+              <label>Medical notes (optional)</label>
+              <textarea id="d-notes" placeholder="Any medical conditions, medications, or restrictions the hospital should know..."></textarea>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:16px;">
+            <button class="btn-primary" onclick="saveProfile()" style="flex:1;">Save profile</button>
+            <button class="btn-outline" onclick="showToast('Location refreshed!')">Refresh GPS</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="right-col">
+
+        <!-- Donation history -->
+        <div class="card" style="margin-bottom:18px;">
+          <div class="section-label">Donation history</div>
+          <div id="donation-history"></div>
+        </div>
+
+        <!-- Nearby hospital requests -->
+        <div class="card">
+          <div class="section-label">Nearby hospital requests</div>
+          <div id="nearby-requests"></div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Availability Modal -->
+  <div class="modal-overlay" id="avail-modal" onclick="closeModalOutside(event,'avail-modal')">
+    <div class="modal-box" style="max-width:380px;">
+      <div class="modal-header">
+        <h2 class="modal-title">Set your availability</h2>
+        <button class="modal-close" onclick="closeModal('avail-modal')">✕</button>
+      </div>
+      <div class="avail-options" id="avail-options"></div>
+      <div class="modal-footer">
+        <button class="btn-outline" onclick="closeModal('avail-modal')">Cancel</button>
+        <button class="btn-primary" onclick="saveAvailability()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/donor.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard — BloodLink</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/portal.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="../index.html" style="display:flex;align-items:center;gap:8px;">
+        <span class="brand-dot"></span>
+        <span class="brand-name">BloodLink</span>
+      </a>
+    </div>
+    <div class="nav-links">
+      <a href="hospital.html" class="nav-link">Hospital Portal</a>
+      <a href="donor.html" class="nav-link">Donor Portal</a>
+      <a href="admin.html" class="nav-link active">Admin</a>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Admin Dashboard</h1>
+        <p class="page-sub">System overview &nbsp;·&nbsp; Raipur region &nbsp;·&nbsp; Live data</p>
+      </div>
+      <button class="btn-primary" onclick="exportReport()">Export report</button>
+    </div>
+
+    <!-- Top metrics -->
+    <div class="metrics-row" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));">
+      <div class="metric-card">
+        <div class="metric-label">Total donors</div>
+        <div class="metric-value">12,480</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Active donors</div>
+        <div class="metric-value">8,214</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Hospitals</div>
+        <div class="metric-value">342</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Requests today</div>
+        <div class="metric-value">47</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Fulfilled today</div>
+        <div class="metric-value">39</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Fulfilment rate</div>
+        <div class="metric-value">83 <span class="unit">%</span></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+
+      <div class="left-col">
+
+        <!-- Blood type distribution -->
+        <div class="card" style="margin-bottom:18px;">
+          <div class="section-label">Donor blood type distribution</div>
+          <div id="blood-dist-chart" class="bar-chart-area"></div>
+        </div>
+
+        <!-- Recent activity log -->
+        <div class="card">
+          <div class="section-label">Recent activity</div>
+          <div id="activity-log"></div>
+        </div>
+
+      </div>
+
+      <div class="right-col">
+
+        <!-- Critical shortage alerts -->
+        <div class="card" style="margin-bottom:18px;">
+          <div class="section-label">Blood type shortage alerts</div>
+          <div id="shortage-list"></div>
+        </div>
+
+        <!-- Hospital table -->
+        <div class="card">
+          <div class="section-label">Top requesting hospitals</div>
+          <table class="data-table" id="hospital-table"></table>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
